@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-theme="waves">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="description" content="Discover Hachi's soft, chewy mochi and crunchy snacks. Find Hachi near you or get in touch about stocking it.">
+  <title>Hachi | Little bites. Big joy.</title>
+  <link rel="icon" href="assets/hachi-logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Noto+Sans+Khmer:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-copy="skip">Skip to content</a>
+  <header class="site-header" id="top">
+    <a href="#top" class="brand" aria-label="Hachi" data-aria="home"><img src="assets/hachi-logo.png" alt="Hachi" width="100" height="54"></a>
+    <nav class="main-nav" aria-label="Main navigation" data-aria="navigation">
+      <a href="#flavors" data-copy="flavors">Flavors</a>
+      <a href="#about" data-copy="about">About Hachi</a>
+      <a href="#reels" data-copy="reelsNav">Reels</a>
+      <a href="#contact" data-copy="contact">Get in touch</a>
+    </nav>
+    <div class="header-actions">
+      <div class="language-picker" role="group" aria-label="Language" data-aria="language">
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-lang="km" lang="km" aria-label="ខ្មែរ" aria-pressed="false">ខ្មែរ</button>
+      </div>
+      <button class="button button-dark header-find" type="button" data-lead="find"><span data-copy="find">Find Hachi</span><span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title" data-feature="taro">
+      <div class="hero-copy">
+        <div class="eyebrow hero-eyebrow" data-copy="collection">THE MOCHI COLLECTION</div>
+        <h1 id="hero-title"><span data-copy="heroLine1">Little bites.</span><span data-copy="heroLine2">Big joy.</span></h1>
+        <p data-copy="heroBody">Soft, chewy mochi with a happy little burst of flavor in every bite.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#flavors"><span data-copy="explore">Explore flavors</span><span aria-hidden="true">↘</span></a>
+          <button class="text-button hero-find" type="button" data-lead="find"><span data-copy="find">Find Hachi</span><span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="theme-switcher" role="group" aria-labelledby="theme-label">
+          <span id="theme-label" data-copy="themeLabel">Background</span>
+          <div class="theme-options">
+            <button type="button" data-theme-option="waves" aria-pressed="true" data-copy="themeWaves">Waves</button>
+            <button type="button" data-theme-option="sakura" aria-pressed="false" data-copy="themeSakura">Sakura</button>
+            <button type="button" data-theme-option="asanoha" aria-pressed="false" data-copy="themeAsanoha">Asanoha</button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <div class="hero-stage" id="hero-stage">
+          <img class="hero-box" src="assets/taro-box.webp" alt="" fetchpriority="high">
+          <img class="hero-pack" src="assets/taro.webp" alt="" fetchpriority="high">
+        </div>
+      </div>
+      <div class="hero-controls" role="group" aria-label="Featured mochi" data-aria="featured">
+        <div class="hero-caption" aria-live="polite">
+          <span class="caption-label" data-copy="inSpotlight">IN THE SPOTLIGHT</span>
+          <span class="featured-name" id="featured-name">Taro Mochi</span>
+        </div>
+        <div class="flavor-swatches" id="flavor-swatches" role="group" data-aria="featured"></div>
+        <div class="slide-buttons">
+          <button class="icon-button" type="button" id="previous-flavor" aria-label="Previous flavor" data-aria="previous">←</button>
+          <button class="icon-button" type="button" id="next-flavor" aria-label="Next flavor" data-aria="next">→</button>
+        </div>
+      </div>
+    </section>
+    <section class="section catalog" id="flavors" aria-labelledby="flavor-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="flavor-heading" data-copy="flavorHeading">Find your flavor.</h2>
+        </div>
+        <div class="catalog-controls">
+          <div class="filter" role="group" aria-label="Snack type" data-aria="snackType">
+            <button type="button" aria-pressed="true" data-category="mochi" data-copy="mochi">Mochi</button>
+            <button type="button" aria-pressed="false" data-category="crunch" data-copy="crunch">Crunchy snacks</button>
+          </div>
+          <div class="slide-buttons">
+            <button class="icon-button" type="button" id="catalog-previous" aria-controls="product-grid" aria-label="Previous products" data-aria="previousProducts">←</button>
+            <button class="icon-button" type="button" id="catalog-next" aria-controls="product-grid" aria-label="Next products" data-aria="nextProducts">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-grid" id="product-grid" role="region" aria-labelledby="flavor-heading" tabindex="0"></div>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-heading">
+      <div class="about-art" aria-hidden="true">
+        <img class="about-pack left" src="assets/avocado.webp" alt="" width="650" height="577" loading="lazy">
+        <img class="about-pack right" src="assets/blueberry.webp" alt="" width="650" height="577" loading="lazy">
+        <img class="about-pack center" src="assets/durian.webp" alt="" width="650" height="577" loading="lazy">
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow section-eyebrow" data-copy="about">About Hachi</div>
+        <h2 id="about-heading" data-copy="aboutHeading">Make time for a little treat.</h2>
+        <p data-copy="aboutBody">A soft mochi for your afternoon break. A handful of crunchy peas to share. Hachi makes the little moments between meals worth looking forward to.</p>
+        <a class="text-button" href="#flavors"><span data-copy="meetSnacks">Meet the snacks</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="section reels-section" id="reels" aria-labelledby="reels-heading">
+      <div class="section-heading reels-heading">
+        <h2 id="reels-heading" data-copy="reelsHeading">Watch the reels.</h2>
+        <a class="text-button" href="https://www.facebook.com/profile.php?id=61586430419412&amp;sk=reels_tab" target="_blank" rel="noopener">
+          <span data-copy="moreReels">More on Facebook</span><span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="reels-grid">
+        <article class="reel-card">
+          <iframe class="reel-player reel-player-four-five" title="A sweet mochi bite" data-title="mochiReel"
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1189575684013872%2F&amp;show_text=false&amp;width=360"
+            loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <h3><a href="https://www.facebook.com/reel/1189575684013872/" target="_blank" rel="noopener">
+            <span data-copy="mochiReel">A sweet mochi bite</span><span aria-hidden="true">↗</span>
+          </a></h3>
+        </article>
+        <article class="reel-card">
+          <iframe class="reel-player" title="Hachi coconut biscuits" data-title="coconutReel"
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1076894411591811%2F&amp;show_text=false&amp;width=360"
+            loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <h3><a href="https://www.facebook.com/reel/1076894411591811/" target="_blank" rel="noopener">
+            <span data-copy="coconutReel">Hachi coconut biscuits</span><span aria-hidden="true">↗</span>
+          </a></h3>
+        </article>
+        <article class="reel-card">
+          <iframe class="reel-player" title="A coconut treat for Pchum Ben" data-title="pchumReel"
+            src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1578266690450780%2F&amp;show_text=false&amp;width=360"
+            loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          <h3><a href="https://www.facebook.com/reel/1578266690450780/" target="_blank" rel="noopener">
+            <span data-copy="pchumReel">A coconut treat for Pchum Ben</span><span aria-hidden="true">↗</span>
+          </a></h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-wrap" id="contact" aria-labelledby="contact-heading">
+      <div class="section contact-section">
+        <div class="contact-intro">
+          <h2 id="contact-heading" data-copy="contactHeading">Let’s talk snacks.</h2>
+          <a class="button button-dark messenger-link" href="https://m.me/61586430419412" target="_blank" rel="noopener">
+            <span data-copy="messenger">Message on Messenger</span><span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="contact-options">
+          <button type="button" data-lead="find" class="contact-card">
+            <span class="contact-card-copy"><b data-copy="findNear">Find Hachi near you</b><span data-copy="findCardBody">Tell us your area so we can point you to a shop.</span></span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" data-lead="stock" class="contact-card">
+            <span class="contact-card-copy"><b data-copy="stock">Stock Hachi</b><span data-copy="stockCardBody">Ask about carrying Hachi in your shop or business.</span></span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+      <div class="section contact-directory" aria-labelledby="directory-title">
+        <h3 id="directory-title" data-copy="directory">Find us online</h3>
+        <ul class="contact-links">
+          <li class="directory-item">
+            <span class="directory-sign facebook-sign" aria-hidden="true">f</span>
+            <div>
+              <h4>Facebook</h4>
+              <a href="https://www.facebook.com/profile.php?id=61586430419412&amp;sk=reels_tab" target="_blank" rel="noopener"><span data-copy="reels">Watch Hachi Reels</span> <span aria-hidden="true">↗</span></a>
+              <a href="https://www.facebook.com/profile.php?id=61586430419412" target="_blank" rel="noopener"><span data-copy="facebookPage">Visit our page</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="directory-item">
+            <span class="directory-sign" aria-hidden="true">✉</span>
+            <div>
+              <h4 data-copy="emailLabel">Email</h4>
+              <a href="mailto:info@fafafood.com">info@fafafood.com</a>
+              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=info%40fafafood.com" target="_blank" rel="noopener"><span data-copy="gmail">Compose in Gmail</span> <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+          <li class="directory-item">
+            <span class="directory-sign" aria-hidden="true">☎</span>
+            <div>
+              <h4 data-copy="phoneLabel">Phone</h4>
+              <a href="tel:+855236599999">+855 23 659 9999</a>
+              <a href="tel:+85511772226">+855 11 772 226</a>
+            </div>
+          </li>
+          <li class="directory-item">
+            <span class="directory-sign" aria-hidden="true">↗</span>
+            <div>
+              <h4 data-copy="websiteLabel">Fafa Food website</h4>
+              <a href="https://www.fafafood.com/" target="_blank" rel="noopener">fafafood.com <span aria-hidden="true">↗</span></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer class="section footer">
+    <a class="brand" href="#top" aria-label="Hachi" data-aria="home"><img src="assets/hachi-logo.png" alt="Hachi" width="92" height="49" loading="lazy"></a>
+    <div class="footer-links">
+      <a href="https://www.facebook.com/profile.php?id=61586430419412" target="_blank" rel="noopener">Facebook ↗</a>
+      <a href="mailto:info@fafafood.com">info@fafafood.com</a>
+      <a href="tel:+855236599999">+855 23 659 9999</a>
+    </div>
+    <a class="back-top" href="#top"><span data-copy="backToTop">Back to top</span><span aria-hidden="true">↑</span></a>
+  </footer>
+
+  <dialog id="lead-dialog" class="modal" aria-labelledby="lead-heading">
+    <button type="button" class="icon-button close-modal" data-close aria-label="Close" data-aria="close">×</button>
+    <div id="lead-content">
+      <div class="eyebrow section-eyebrow"><span aria-hidden="true">✦</span><span data-copy="contact">Get in touch</span></div>
+      <h2 id="lead-heading"></h2>
+      <p id="lead-description"></p>
+      <form id="lead-form">
+        <label><span data-copy="yourName">Your name</span><input required name="name" maxlength="100" autocomplete="name"></label>
+        <label><span data-copy="yourEmail">Email address</span><input required name="email" type="email" maxlength="254" autocomplete="email"></label>
+        <label id="business-field" hidden><span data-copy="business">Business name</span><input name="business" maxlength="140" autocomplete="organization"></label>
+        <label><span data-copy="location">City or district</span><input required name="location" maxlength="140" autocomplete="address-level2"></label>
+        <label><span data-copy="interestedIn">Product of interest</span><select name="product" id="product-select"></select></label>
+        <label class="optional"><span data-copy="extraDetails">Anything else? (optional)</span><textarea name="message" rows="2" maxlength="1500"></textarea></label>
+        <p class="form-note" data-copy="formNote">We’ll use these details to reply to your inquiry.</p>
+        <button type="submit" class="button button-dark"><span id="send-label" data-copy="send">Send inquiry</span><span aria-hidden="true">↗</span></button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </div>
+    <div class="lead-success" id="lead-success" hidden>
+      <div class="success-icon" aria-hidden="true">✓</div>
+      <h2 tabindex="-1" id="success-heading" data-copy="sentHeading">Inquiry received.</h2>
+      <p data-copy="sentBody">Thanks for getting in touch with Hachi.</p>
+      <button type="button" class="button button-dark" data-close data-copy="done">Done</button>
+    </div>
+  </dialog>
+
+  <dialog id="product-dialog" class="modal product-modal" aria-labelledby="detail-name">
+    <button type="button" class="icon-button close-modal" data-close aria-label="Close" data-aria="close">×</button>
+    <div id="product-detail"></div>
+  </dialog>
+</body>
+</html>

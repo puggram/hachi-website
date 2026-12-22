@@ -1,0 +1,12 @@
+{
+  "name": "hachi-consumer-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hachi consumer website in English and Khmer",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
