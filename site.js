@@ -20,6 +20,7 @@ const copy = {
     business: 'Business name', location: 'City or district', interestedIn: 'Product of interest',
     extraDetails: 'Anything else? (optional)', formNote: 'We’ll use these details to reply to your inquiry.',
     send: 'Send inquiry', sending: 'Sending…', sentHeading: 'Inquiry received.',
+    openEmail: 'Open email draft', emailDraftNote: 'Review and send your inquiry in your email app.',
     sentBody: 'Thanks for getting in touch with Hachi.', done: 'Done',
     findDescription: 'Tell us where you’re looking and which snack you’d like to try.',
     stockDescription: 'Tell us about your business and which products you’d like to carry.',
@@ -52,6 +53,7 @@ const copy = {
     business: 'ឈ្មោះអាជីវកម្ម', location: 'ក្រុង ឬស្រុក/ខណ្ឌ', interestedIn: 'ផលិតផលដែលអ្នកចាប់អារម្មណ៍',
     extraDetails: 'ព័ត៌មានបន្ថែម (មិនចាំបាច់)', formNote: 'យើងនឹងប្រើព័ត៌មាននេះដើម្បីឆ្លើយតបនឹងសំណើរបស់អ្នក។',
     send: 'ផ្ញើសំណើ', sending: 'កំពុងផ្ញើ…', sentHeading: 'យើងបានទទួលសំណើរបស់អ្នក',
+    openEmail: 'បើកសេចក្តីព្រាងអ៊ីមែល', emailDraftNote: 'សូមពិនិត្យ និងផ្ញើសំណើក្នុងកម្មវិធីអ៊ីមែលរបស់អ្នក។',
     sentBody: 'អរគុណដែលបានទាក់ទងមក ហាឈី។', done: 'រួចរាល់',
     findDescription: 'ប្រាប់យើងពីតំបន់របស់អ្នក និងផលិតផលដែលអ្នកចង់សាក។',
     stockDescription: 'ប្រាប់យើងអំពីអាជីវកម្មរបស់អ្នក និងផលិតផលដែលអ្នកចង់យកទៅលក់។',
@@ -95,6 +97,7 @@ const leadDialog = byId('lead-dialog');
 const productDialog = byId('product-dialog');
 const form = byId('lead-form');
 const productSelect = byId('product-select');
+const isGitHubPages = location.hostname.endsWith('.github.io');
 const productsWithBack = new Set(['original-peas', 'spicy-peas', 'crab-peas']);
 
 let language = 'en';
@@ -248,7 +251,8 @@ function updateLeadText() {
   const stock = leadType === 'stock';
   byId('lead-heading').textContent = translate(stock ? 'stock' : 'findNear');
   byId('lead-description').textContent = translate(stock ? 'stockDescription' : 'findDescription');
-  byId('send-label').textContent = translate(pending ? 'sending' : 'send');
+  byId('send-label').textContent = translate(isGitHubPages ? 'openEmail' : pending ? 'sending' : 'send');
+  form.querySelector('.form-note').textContent = translate(isGitHubPages ? 'emailDraftNote' : 'formNote');
   const selected = productSelect.value;
   productSelect.replaceChildren(new Option(translate('anyProduct'), ''));
   for (const product of products) productSelect.add(new Option(localized(product.name), product.id));
@@ -256,16 +260,26 @@ function updateLeadText() {
   renderFormStatus();
 }
 
+function inquiryEmail() {
+  const values = new FormData(form);
+  const fields = {
+    name: 'yourName', email: 'yourEmail', business: 'business', location: 'location',
+    product: 'interestedIn', message: 'extraDetails',
+  };
+  const lines = Object.entries(fields).flatMap(([key, label]) => {
+    const value = key === 'product' ? productSelect.selectedOptions[0]?.textContent : values.get(key);
+    return value ? [translate(label) + ': ' + value] : [];
+  }).join('\n');
+  return 'mailto:info@fafafood.com?subject=' + encodeURIComponent(byId('lead-heading').textContent)
+    + '&body=' + encodeURIComponent(lines);
+}
+
 function renderFormStatus() {
   const status = byId('form-status');
   status.replaceChildren();
   if (!failed) return;
   const email = document.createElement('a');
-  const values = new FormData(form);
-  const lines = ['name', 'email', 'business', 'location', 'product', 'message']
-    .map((key) => values.get(key)).filter(Boolean).join('\n');
-  email.href = 'mailto:info@fafafood.com?subject=' + encodeURIComponent(byId('lead-heading').textContent)
-    + '&body=' + encodeURIComponent(lines);
+  email.href = inquiryEmail();
   email.textContent = translate('emailUs');
   email.style.textDecoration = 'underline';
   status.append(translate('error') + ' ', email, language === 'km' ? '។' : '.');
@@ -366,6 +380,10 @@ form.addEventListener('input', () => {
 });
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  if (isGitHubPages) {
+    location.href = inquiryEmail();
+    return;
+  }
   if (pending) return;
   const submitButton = form.querySelector('[type="submit"]');
   pending = true;

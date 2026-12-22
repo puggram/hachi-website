@@ -2,6 +2,8 @@
 
 A bilingual consumer site with a featured mochi carousel, snack catalog, and inquiry forms for shoppers and retailers.
 
+The [public GitHub Pages site](https://puggram.github.io/hachi-website/) opens inquiries as prefilled email drafts. Run the Node server to store inquiries submitted through the forms.
+
 ## Run locally
 
 Requires Node.js 20 or later. Run `npm start` and open [the site](http://127.0.0.1:4173). Set `PORT` to use a different port.
